@@ -37,5 +37,5 @@ jobs:
       # きっかけが Setup check（や Secret scan）のとき recheck_main はそのワークフローを起こすので、false にして main では QA と Setup check を起こす
       # （GITHUB_TOKEN のマージでは main の push で動かないため。Setup check を起こさないと、月1の失敗の Issue が次の月まで閉じない。#252 の CodeRabbit）
       recheck_main: false
-      # Link check も起こす（GITHUB_TOKEN のマージでは main の push で動かず、直したリンクが次の週まで赤のまま。版11の CodeRabbit）
-      dispatch: qa.yml setup-check.yml link-check.yml secret-scan.yml
+      # Link check はこのリポジトリに無いので起こさない（無いワークフローを起こすと Auto merge が赤になる。shared-workflows incidents/2026-12-01-automerge-dispatch-target.md）
+      dispatch: qa.yml setup-check.yml secret-scan.yml
